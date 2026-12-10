@@ -26,7 +26,7 @@ Built from: `NXT24 2026 Detailed Challenge Statements India (1).pdf` (N6, pages 
 | Step | What | Time box | Suggested clock |
 |---|---|---|---|
 | 0 | Workspace, rules file, AWS capability probe | 45 min | 10:50–11:35 |
-| 1 | **Synthetic data** (we have no data) | 75 min | 11:35–12:50 |
+| 1 | **Demo data** (generated now; may be replaced later) | 75 min | 11:35–12:50 |
 | 2 | AWS foundation + app shell + sign-in | 75 min | 12:50–14:05 |
 | 3 | Lane A: source data pipeline + quality gate | 75 min | 14:05–15:20 |
 | 4 | Agent platform: AgentCore + Strands + guardrails + tools + memory | 90 min | 15:20–16:50 |
@@ -74,7 +74,7 @@ You are the lead engineer building a **working hackathon prototype in 24 hours**
 **Must-haves (PDF):** ① 3+ focus areas, including networking or mentoring ② **remote and office experiences shown side by side** ③ reward meaningful activity and **limit gaming** ④ **no surveillance-style metrics** ⑤ a working clickable or coded experience within 24 hours.
 
 **Deliverables (PDF):** a working interaction, an **engagement view**, a demo, and a **one-page recommendation** (use, impact, limitations), plus source code, solution architecture, scalability roadmap and pitch deck.
-**Data the PDF lists:** employee profiles · mentoring and networking preferences · engagement and recognition rules · journey and evaluation scenarios. **We have none of these → we generate synthetic data (Step 1).**
+**Data the PDF lists:** employee profiles · mentoring and networking preferences · engagement and recognition rules · journey and evaluation scenarios. **We were told to use demo data → Step 1 generates the demo data now. It may be updated or replaced later, so keep it swappable.**
 
 **Our focus areas (4):** networking (connection matching) · mentoring (sessions) · interest sharing and SME communities · momentum (weekly team challenges).
 
@@ -102,7 +102,7 @@ You are the lead engineer building a **working hackathon prototype in 24 hours**
 
 ## A3. Golden rules (never break these)
 
-1. **No real data.** Use only the synthetic data from Step 1. Never fetch, scrape or invent real colleagues' data. Use fictional names and `@n6.example.com` emails. Label the UI "Synthetic demo data". Every KPI is "measured on synthetic data", and outcomes from simulated behaviour are labelled "simulated".
+1. **Demo data only.** Use only the demo data from Step 1 (it may be updated or replaced later). Never fetch, scrape or invent real colleagues' data. Use fictional names and `@n6.example.com` emails. Label the UI "Synthetic demo data". Every KPI is "measured on synthetic data", and outcomes from simulated behaviour are labelled "simulated".
 2. **Opt-in and privacy first.** No consent on record → the request stops before any AI runs. People can pause matching, hide their profile, opt out of public recognition, or delete their data at any time.
 3. **Location-blind.** Location, office, city and work arrangement are **never** inputs to matching, recognition or ranking. They are dropped by the pipeline. Work arrangement lives only in the restricted `fairness_attributes` table, used **only by deterministic fairness code** and reported only in aggregate (k ≥ 5). Agents never see it.
 4. **No surveillance metrics.** Never ingest or compute login hours, time online, message counts, screen time, badge swipes or office check-ins. Posting volume earns nothing.
@@ -377,7 +377,9 @@ Manual check for you: <2–4 things to click or look at>
 
 ---
 
-## STEP 1 — Synthetic data (we have NO real data) (≤ 75 min)
+## STEP 1 — Demo data (generated now; may be replaced later) (≤ 75 min)
+
+**Swappable:** we were told to use demo data, and it may be updated later. Everything downstream must read the demo data **only through the Step 3 pipeline** from `data/synthetic/sources/`, so updating it later means replacing those files (same schema, checked by `data/validate.py`) and re-running the pipeline, with no code changes.
 
 **Goal:** a deterministic, realistic-but-fictional dataset covering exactly what the PDF lists (profiles · mentoring and networking preferences · engagement and recognition rules · journey and evaluation scenarios), plus the messy and gaming cases our pipeline and tests need.
 
